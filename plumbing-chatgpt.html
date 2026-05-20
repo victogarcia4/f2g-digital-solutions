@@ -1,0 +1,559 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ATX Plumbing Pro | Plumbing Services in Austin</title>
+  <meta name="description" content="Premium plumbing services in Austin focused on emergency repairs, optimized maintenance, water quality solutions, and transparent diagnostics." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0B1F33",
+            aqua: "#18AFC3",
+            copper: "#C9793D",
+            limestone: "#F4F1EA",
+            graphite: "#263238",
+            coral: "#E45B4F"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 20px 60px rgba(11,31,51,.10)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-button.active {
+      background: #0B1F33;
+      color: #ffffff;
+      border-color: #0B1F33;
+    }
+    .desktop-tab.active {
+      color: #18AFC3;
+    }
+    .desktop-tab.active::after {
+      width: 100%;
+    }
+    .desktop-tab::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 2px;
+      background: #18AFC3;
+      transition: width .2s ease;
+      margin-top: 4px;
+    }
+    .desktop-tab:hover::after { width: 100%; }
+  </style>
+</head>
+
+<body class="bg-limestone text-graphite font-sans">
+
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <button data-tab="home" class="flex items-center gap-3 text-left">
+        <div class="w-11 h-11 rounded-2xl bg-navy text-white flex items-center justify-center font-black tracking-tight">
+          ATX
+        </div>
+        <div>
+          <p class="font-black text-navy leading-tight text-lg">ATX Plumbing Pro</p>
+          <p class="text-xs text-slate-500">Trust flows through Austin.</p>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
+        <button data-tab="home" class="desktop-tab active hover:text-aqua">Home</button>
+        <button data-tab="emergency" class="desktop-tab hover:text-aqua">Emergency & Repairs</button>
+        <button data-tab="maintenance" class="desktop-tab hover:text-aqua">Optimized Maintenance</button>
+        <button data-tab="water" class="desktop-tab hover:text-aqua">Water Quality</button>
+        <button data-tab="mission" class="desktop-tab hover:text-aqua">Mission</button>
+        <button data-tab="contact" class="desktop-tab hover:text-aqua">Contact</button>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="tel:5124827746" class="text-sm font-bold text-navy">512-482-7746</a>
+        <button data-tab="contact" class="px-4 py-2 rounded-full bg-aqua text-white text-sm font-bold hover:bg-navy transition">
+          Schedule Diagnostic
+        </button>
+      </div>
+
+      <a href="tel:5124827746" class="lg:hidden px-4 py-2 rounded-full bg-coral text-white text-sm font-bold">
+        Call
+      </a>
+    </div>
+
+    <div class="lg:hidden overflow-x-auto border-t border-slate-100 bg-white">
+      <div class="flex gap-2 px-4 py-3 min-w-max">
+        <button data-tab="home" class="tab-button active px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold">Home</button>
+        <button data-tab="emergency" class="tab-button px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold">Emergency</button>
+        <button data-tab="maintenance" class="tab-button px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold">Maintenance</button>
+        <button data-tab="water" class="tab-button px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold">Water Quality</button>
+        <button data-tab="mission" class="tab-button px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold">Mission</button>
+        <button data-tab="contact" class="tab-button px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="tab-panel active">
+      <div class="bg-navy text-white">
+        <div class="max-w-7xl mx-auto px-4 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="uppercase tracking-[0.25em] text-aqua text-sm font-black mb-5">
+              Austin, Texas Plumbing Experts
+            </p>
+            <h1 class="text-4xl md:text-6xl font-black leading-tight mb-6">
+              Plumbing Services in Austin Built on Trust.
+            </h1>
+            <p class="text-lg md:text-xl text-slate-200 mb-8 max-w-xl">
+              Premium plumbing care for homeowners who want clear answers, precise repairs, and long-term protection—not pressure.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button data-tab="contact" class="px-6 py-4 rounded-full bg-aqua text-white font-black text-center hover:bg-white hover:text-navy transition">
+                Schedule a Diagnostic
+              </button>
+              <button data-tab="emergency" class="px-6 py-4 rounded-full bg-coral text-white font-black text-center hover:bg-white hover:text-navy transition">
+                Emergency Plumbing Help
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white/10 border border-white/15 rounded-[2rem] p-6 md:p-8 shadow-2xl">
+            <h2 class="text-2xl md:text-3xl font-black mb-4">Problem-Solving First. Sales Second.</h2>
+            <p class="text-slate-200 mb-6">
+              We diagnose the source, explain your options, and help you choose the solution that protects your home and your peace of mind.
+            </p>
+            <div class="grid gap-3">
+              <div class="p-4 rounded-2xl bg-white/10">Transparent diagnostics before recommendations</div>
+              <div class="p-4 rounded-2xl bg-white/10">Written options before work begins</div>
+              <div class="p-4 rounded-2xl bg-white/10">Austin-specific water quality support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="max-w-7xl mx-auto px-4 py-16">
+        <h2 class="text-3xl md:text-4xl font-black text-navy mb-5">
+          A Smarter Way to Care for Your Home’s Plumbing
+        </h2>
+        <p class="max-w-3xl text-lg mb-10">
+          Every visit begins with the same priority: understand the actual cause, explain it clearly, and recommend the solution that protects your home.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-white rounded-[2rem] p-6 shadow-soft border border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-coral/10 text-coral flex items-center justify-center text-2xl mb-5">!</div>
+            <h3 class="text-xl font-black text-navy mb-3">Emergency & Repairs</h3>
+            <p class="mb-5">Leaks, clogs, burst pipes, water heater failures, and urgent plumbing issues that need calm, capable attention.</p>
+            <button data-tab="emergency" class="font-black text-aqua">View Emergency Guidance →</button>
+          </article>
+
+          <article class="bg-white rounded-[2rem] p-6 shadow-soft border border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-copper/10 text-copper flex items-center justify-center text-2xl mb-5">✓</div>
+            <h3 class="text-xl font-black text-navy mb-3">Optimized Maintenance</h3>
+            <p class="mb-5">Scheduled inspections, water heater flushing, valve checks, fixture reviews, and proactive system planning.</p>
+            <button data-tab="maintenance" class="font-black text-aqua">Explore Maintenance Plans →</button>
+          </article>
+
+          <article class="bg-white rounded-[2rem] p-6 shadow-soft border border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-aqua/10 text-aqua flex items-center justify-center text-2xl mb-5">≈</div>
+            <h3 class="text-xl font-black text-navy mb-3">Water Quality</h3>
+            <p class="mb-5">Hard water, mineral buildup, filtration, softeners, scale prevention, and customized Austin water solutions.</p>
+            <button data-tab="water" class="font-black text-aqua">Improve Your Water →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="bg-white">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+          <h2 class="text-3xl md:text-4xl font-black text-navy mb-8">Why Austin Homeowners Choose ATX Plumbing Pro</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-limestone">Licensed and insured professionals</div>
+            <div class="p-5 rounded-2xl bg-limestone">Clear diagnostic process</div>
+            <div class="p-5 rounded-2xl bg-limestone">Photo-supported findings</div>
+            <div class="p-5 rounded-2xl bg-limestone">Written options before work begins</div>
+            <div class="p-5 rounded-2xl bg-limestone">Respectful service for your home</div>
+            <div class="p-5 rounded-2xl bg-limestone">Education after every visit</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- EMERGENCY -->
+    <section id="emergency" class="tab-panel">
+      <div class="bg-white">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+          <p class="text-coral font-black uppercase tracking-wide mb-3">Emergency & Repairs</p>
+          <h1 class="text-4xl md:text-6xl font-black text-navy mb-6">
+            Emergency Plumbing Services in Austin With Calm, Clear Guidance
+          </h1>
+          <p class="text-lg max-w-3xl mb-10">
+            When plumbing fails, your first step should be clarity. We help you stabilize the situation, understand the likely cause, and restore your home with as little disruption as possible.
+          </p>
+
+          <div class="grid lg:grid-cols-2 gap-8">
+            <div class="rounded-[2rem] bg-limestone p-6 md:p-8">
+              <h2 class="text-2xl md:text-3xl font-black text-navy mb-5">What to Do While We Are on the Way</h2>
+              <ol class="space-y-4 list-decimal pl-5">
+                <li><strong>Shut off the water</strong> if there is active flooding.</li>
+                <li><strong>Avoid chemical drain cleaners</strong> because they can damage pipes and create unsafe working conditions.</li>
+                <li><strong>Turn off the water heater</strong> if it is leaking and safe to access.</li>
+                <li><strong>Leave immediately if you smell gas</strong> and contact emergency services or the gas provider.</li>
+                <li><strong>Take photos</strong> if safe, so the technician can prepare faster.</li>
+              </ol>
+            </div>
+
+            <div class="grid gap-4">
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+                <h3 class="font-black text-navy text-xl">Leak Detection and Repair</h3>
+                <p>We identify the source first, then recommend the most precise repair path.</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+                <h3 class="font-black text-navy text-xl">Clogged Drains and Slow Drains</h3>
+                <p>We evaluate whether the problem is local buildup or a deeper sewer concern.</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+                <h3 class="font-black text-navy text-xl">Water Heater Problems</h3>
+                <p>Cold water, inconsistent temperature, popping sounds, discolored water, or leaks can signal deeper issues.</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+                <h3 class="font-black text-navy text-xl">Burst or Damaged Pipes</h3>
+                <p>We repair the immediate break and help you understand the risk of recurrence.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 p-8 rounded-[2rem] bg-navy text-white">
+            <h2 class="text-3xl font-black mb-3">Our Repair Philosophy</h2>
+            <p class="text-slate-200 max-w-4xl">
+              We do not treat emergencies as opportunities to pressure homeowners. We stabilize the issue, explain the root cause, present options, and help you decide what level of repair makes sense for your home.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAINTENANCE -->
+    <section id="maintenance" class="tab-panel">
+      <div class="max-w-7xl mx-auto px-4 py-16">
+        <p class="text-copper font-black uppercase tracking-wide mb-3">Scheduled Maintenance Services</p>
+        <h1 class="text-4xl md:text-6xl font-black text-navy mb-6">
+          Optimized Maintenance for Plumbing Services in Austin Homes
+        </h1>
+        <p class="text-lg max-w-3xl mb-10">
+          Maintenance is not about selling more service. It is about extending the life of your equipment, reducing surprise failures, and keeping your home comfortable.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-soft">
+            <span class="inline-block px-3 py-1 rounded-full bg-copper/10 text-copper text-sm font-black mb-4">Annual</span>
+            <h2 class="text-2xl font-black text-navy mb-3">Essential Home Check</h2>
+            <p class="mb-5">Ideal for newer homes or homeowners who want annual peace of mind.</p>
+            <ul class="space-y-2">
+              <li>✓ Whole-home visual inspection</li>
+              <li>✓ Fixture and shutoff valve review</li>
+              <li>✓ Basic drain performance check</li>
+              <li>✓ Water pressure reading</li>
+              <li>✓ Written condition summary</li>
+            </ul>
+          </article>
+
+          <article class="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-soft">
+            <span class="inline-block px-3 py-1 rounded-full bg-aqua/10 text-aqua text-sm font-black mb-4">Performance</span>
+            <h2 class="text-2xl font-black text-navy mb-3">Water Heater Optimization</h2>
+            <p class="mb-5">Ideal for homes with tank or tankless water heaters.</p>
+            <ul class="space-y-2">
+              <li>✓ Flush or descaling recommendation</li>
+              <li>✓ Expansion tank check</li>
+              <li>✓ Temperature and pressure valve review</li>
+              <li>✓ Visible corrosion inspection</li>
+              <li>✓ Efficiency and lifespan guidance</li>
+            </ul>
+          </article>
+
+          <article class="bg-navy text-white rounded-[2rem] p-6 border border-slate-100 shadow-soft">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-aqua text-sm font-black mb-4">Priority</span>
+            <h2 class="text-2xl font-black mb-3">Whole-Home Protection Plan</h2>
+            <p class="mb-5 text-slate-200">Ideal for older homes, high-use households, rental properties, and water quality concerns.</p>
+            <ul class="space-y-2 text-slate-100">
+              <li>✓ Annual plumbing inspection</li>
+              <li>✓ Water heater maintenance</li>
+              <li>✓ Drain health assessment</li>
+              <li>✓ Softener or filtration review</li>
+              <li>✓ Priority scheduling</li>
+              <li>✓ Repair history tracking</li>
+            </ul>
+          </article>
+        </div>
+
+        <section class="mt-14 bg-white rounded-[2rem] p-6 md:p-8 shadow-soft">
+          <h2 class="text-3xl font-black text-navy mb-6">What We Look For During Maintenance</h2>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-limestone">
+              <h3 class="font-black text-navy">Pressure</h3>
+              <p>High or inconsistent pressure can stress fixtures, supply lines, valves, and water heaters.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-limestone">
+              <h3 class="font-black text-navy">Sediment</h3>
+              <p>Mineral sediment can reduce water heater performance and shorten equipment life.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-limestone">
+              <h3 class="font-black text-navy">Corrosion</h3>
+              <p>Small signs of corrosion can indicate developing issues before a leak appears.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-limestone">
+              <h3 class="font-black text-navy">Drain Behavior</h3>
+              <p>Recurring slow drains can point to buildup, venting problems, or sewer concerns.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- WATER QUALITY -->
+    <section id="water" class="tab-panel">
+      <div class="bg-navy text-white">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+          <p class="text-aqua font-black uppercase tracking-wide mb-3">Austin-Specific Water Quality</p>
+          <h1 class="text-4xl md:text-6xl font-black mb-6">
+            Water Quality Plumbing Services in Austin for Hard Water, Filtration, and Scale Control
+          </h1>
+          <p class="text-lg text-slate-200 max-w-3xl mb-10">
+            Central Texas water conditions can affect fixtures, water heaters, dishes, skin, hair, and plumbing lifespan. We help you understand what your home needs before recommending equipment.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white/10 rounded-[2rem] p-6 border border-white/10">
+              <h2 class="text-2xl font-black mb-3">Signs Your Home May Need Water Quality Support</h2>
+              <ul class="space-y-2 text-slate-200">
+                <li>• White mineral spots on faucets, glass, or shower doors</li>
+                <li>• Dry-feeling skin or hair after bathing</li>
+                <li>• Reduced water heater efficiency</li>
+                <li>• Popping or rumbling sounds from a tank water heater</li>
+                <li>• Scale around fixtures and appliances</li>
+              </ul>
+            </div>
+
+            <div class="bg-white/10 rounded-[2rem] p-6 border border-white/10">
+              <h2 class="text-2xl font-black mb-3">Practical Solutions</h2>
+              <ul class="space-y-2 text-slate-200">
+                <li>• Water softener systems</li>
+                <li>• Whole-home filtration</li>
+                <li>• Point-of-use filtration</li>
+                <li>• Water heater scale prevention</li>
+                <li>• Maintenance strategy for long-term performance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 py-16">
+        <h2 class="text-3xl md:text-4xl font-black text-navy mb-5">Why Austin Water Can Be Hard on Plumbing</h2>
+        <p class="text-lg max-w-4xl mb-10">
+          Hard water contains dissolved minerals that can leave scale on fixtures, collect inside water heaters, reduce appliance performance, and make soap less effective. Over time, the issue is not only cosmetic. It can become a maintenance and efficiency problem.
+        </p>
+
+        <div class="grid md:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-sm"><h3 class="font-black text-navy">Listen</h3><p>We start with what you are experiencing.</p></div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm"><h3 class="font-black text-navy">Inspect</h3><p>We review visible plumbing and existing equipment.</p></div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm"><h3 class="font-black text-navy">Explain</h3><p>We explain likely causes in plain language.</p></div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm"><h3 class="font-black text-navy">Recommend</h3><p>We suggest the simplest effective solution.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission" class="tab-panel">
+      <div class="max-w-7xl mx-auto px-4 py-16">
+        <p class="text-aqua font-black uppercase tracking-wide mb-3">About Our Mission</p>
+        <h1 class="text-4xl md:text-6xl font-black text-navy mb-6">
+          Customer-First Plumbing Services in Austin
+        </h1>
+        <p class="text-lg max-w-3xl mb-10">
+          ATX Plumbing Pro was created for homeowners who want expertise without pressure, options without confusion, and service that respects the home.
+        </p>
+
+        <div class="bg-white rounded-[2rem] p-6 md:p-10 shadow-soft mb-10">
+          <h2 class="text-3xl font-black text-navy mb-4">Problem-Solving First. Sales Second.</h2>
+          <p class="text-lg">
+            Plumbing problems create stress because they interrupt normal life. A leak, clog, water heater issue, or water quality concern can quickly turn into uncertainty. Our mission is to replace that uncertainty with a clear diagnosis, an honest explanation, and a practical plan.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-4 mb-10">
+          <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-black text-navy text-xl">Transparency</h3><p>We explain what we see, what it means, what can wait, and what should not be ignored.</p></div>
+          <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-black text-navy text-xl">Empathy</h3><p>We know plumbing issues disrupt families, schedules, and budgets.</p></div>
+          <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-black text-navy text-xl">Technical Resolution</h3><p>We focus on the source of the issue, not just the symptom.</p></div>
+          <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-black text-navy text-xl">Trust</h3><p>We want to be the plumbing team you call because the last experience was clear and respectful.</p></div>
+        </div>
+
+        <div class="rounded-[2rem] bg-navy text-white p-6 md:p-8">
+          <h2 class="text-3xl font-black mb-5">The ATX Plumbing Pro Standard</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-slate-100">
+            <p>✓ Arrive prepared and communicate clearly</p>
+            <p>✓ Respect the home and work area</p>
+            <p>✓ Diagnose before recommending</p>
+            <p>✓ Provide options when options exist</p>
+            <p>✓ Document findings when useful</p>
+            <p>✓ Leave the homeowner more informed</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="tab-panel">
+      <div class="bg-white">
+        <div class="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-10">
+          <div>
+            <p class="text-aqua font-black uppercase tracking-wide mb-3">Contact</p>
+            <h1 class="text-4xl md:text-6xl font-black text-navy mb-6">
+              Contact ATX Plumbing Pro for Plumbing Services in Austin
+            </h1>
+            <p class="text-lg mb-8">
+              Tell us what is happening. We will help you find the right next step.
+            </p>
+
+            <div class="space-y-3 bg-limestone rounded-[2rem] p-6">
+              <p><strong>Address:</strong> 2101 South Lamar Blvd, Suite 118, Austin, TX 78704</p>
+              <p><strong>Phone:</strong> 512-482-7746</p>
+              <p><strong>Email:</strong> care@atxplumbingpro.com</p>
+              <p><strong>Standard Hours:</strong> Monday–Friday, 8:00 AM–6:00 PM</p>
+              <p><strong>Emergency:</strong> 24/7 support available</p>
+            </div>
+          </div>
+
+          <form class="bg-limestone rounded-[2rem] p-6 grid gap-4 shadow-soft" onsubmit="event.preventDefault(); document.getElementById('formSuccess').classList.remove('hidden');">
+            <div class="grid md:grid-cols-2 gap-4">
+              <input class="p-4 rounded-xl border border-slate-200" placeholder="First Name" required />
+              <input class="p-4 rounded-xl border border-slate-200" placeholder="Last Name" required />
+            </div>
+            <input type="email" class="p-4 rounded-xl border border-slate-200" placeholder="Email Address" required />
+            <input type="tel" class="p-4 rounded-xl border border-slate-200" placeholder="Phone Number" required />
+            <input class="p-4 rounded-xl border border-slate-200" placeholder="Service Address or ZIP Code" required />
+
+            <select class="p-4 rounded-xl border border-slate-200" required>
+              <option value="">What do you need help with?</option>
+              <option>Emergency plumbing issue</option>
+              <option>Leak or suspected leak</option>
+              <option>Clogged drain or sewer concern</option>
+              <option>Water heater repair or maintenance</option>
+              <option>Water softener or filtration</option>
+              <option>Scheduled maintenance</option>
+              <option>General plumbing question</option>
+            </select>
+
+            <select class="p-4 rounded-xl border border-slate-200" required>
+              <option value="">How urgent is this?</option>
+              <option>Immediate / emergency</option>
+              <option>Today if possible</option>
+              <option>This week</option>
+              <option>Planning ahead</option>
+            </select>
+
+            <textarea class="p-4 rounded-xl border border-slate-200 min-h-32" placeholder="Describe the issue" required></textarea>
+
+            <div class="bg-white rounded-xl p-4">
+              <p class="font-bold text-navy mb-2">Preferred contact method</p>
+              <div class="flex flex-wrap gap-4 text-sm">
+                <label><input type="radio" name="contactMethod" checked /> Phone call</label>
+                <label><input type="radio" name="contactMethod" /> Text message</label>
+                <label><input type="radio" name="contactMethod" /> Email</label>
+              </div>
+            </div>
+
+            <label class="text-sm flex gap-3">
+              <input type="checkbox" required />
+              <span>I agree to be contacted by ATX Plumbing Pro about my service request. Message and data rates may apply.</span>
+            </label>
+
+            <button class="p-4 rounded-full bg-navy text-white font-black hover:bg-aqua transition">
+              Send Service Request
+            </button>
+
+            <p id="formSuccess" class="hidden p-4 rounded-xl bg-aqua/10 text-navy font-bold">
+              Thank you. Your service request has been prepared for submission.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <a href="tel:5124827746" class="fixed bottom-4 left-4 right-4 md:hidden bg-coral text-white text-center font-black py-4 rounded-full shadow-xl z-50">
+    Emergency Call: 512-482-7746
+  </a>
+
+  <footer class="bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col md:flex-row justify-between gap-6">
+      <div>
+        <p class="font-black text-xl">ATX Plumbing Pro</p>
+        <p class="text-slate-300">Trust flows through Austin.</p>
+      </div>
+      <div class="text-slate-300">
+        <p>Plumbing Services in Austin</p>
+        <p>Emergency Repairs · Maintenance · Water Quality</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabButtons = document.querySelectorAll("[data-tab]");
+    const panels = document.querySelectorAll(".tab-panel");
+    const mobileTabButtons = document.querySelectorAll(".tab-button");
+    const desktopTabButtons = document.querySelectorAll(".desktop-tab");
+
+    function setActiveTab(tabId) {
+      panels.forEach(panel => panel.classList.toggle("active", panel.id === tabId));
+
+      mobileTabButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.tab === tabId);
+      });
+
+      desktopTabButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.tab === tabId);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", "#" + tabId);
+    }
+
+    tabButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const tabId = button.dataset.tab;
+        if (tabId) setActiveTab(tabId);
+      });
+    });
+
+    const initialTab = window.location.hash.replace("#", "");
+    if (initialTab && document.getElementById(initialTab)) {
+      setActiveTab(initialTab);
+    }
+  </script>
+</body>
+</html>
+'''
+
+path = Path('/mnt/data/atx-plumbing-pro.html')
+path.write_text(html, encoding='utf-8')
+print(f"Created: {path}")

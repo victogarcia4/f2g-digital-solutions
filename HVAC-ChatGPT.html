@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATX Climate Pro | Mastering the Texas Heat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --frost-blue: #38B6FF;
+            --granite-navy: #0F4C81;
+            --slate-gray: #1E293B;
+            --ice-white: #F4F7F6;
+            --emergency-coral: #FF5A5F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ice-white);
+            color: var(--slate-gray);
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 76, 129, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--granite-navy);
+            border-bottom: 2px solid var(--frost-blue);
+        }
+
+        .emergency-glow {
+            box-shadow: 0 0 15px rgba(255, 90, 95, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Frost & Granite (Ice Blue, Granite Navy, Slate Gray, Ice White, Emergency Coral) -->
+    
+    <!-- Application Structure Plan: 
+        The application is structured as a high-performance SPA using a tab-based navigation system. 
+        This mirrors a multi-page site structure but ensures instant transitions—crucial for users 
+        experiencing Austin heat emergencies. 
+        
+        - Navigation: Sticky header with a persistent 'Emergency' shortcut.
+        - View 1 (Home): High-impact narrative and 'Symptom Checker' to filter needs.
+        - View 2 (Services): Deep-dive into technical solutions (Repair, Install, IAQ).
+        - View 3 (Maintenance): Data-driven 'Climate Care Pass' benefits with ROI visualization.
+        - View 4 (About): Story-driven expert profiles.
+        - View 5 (Contact): Logic-based form that adapts to urgency levels.
+        
+        This architecture was chosen to prioritize 'Self-Diagnosis' and 'Trust Building' before the sales funnel begins.
+    -->
+
+    <!-- Visualization & Content Choices:
+        - Chart.js Line Chart: Maintenance vs. Reactive costs. (Goal: Compare/Inform). 
+        - Interactive Symptom Checker: JS-driven grid to provide immediate technical context. (Goal: Organize).
+        - Urgency State Management: JS updates UI elements based on 'Urgency' level in the contact form. (Goal: Guide).
+        - Responsive Grid: Tailwind-based layouts for all service blocks. (Goal: Clarity).
+        - NO SVG used: All icons are handled via Unicode or CSS-styled boxes.
+        - NO Mermaid used: Diagrams are built with semantic HTML/CSS.
+    -->
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-[#0F4C81] flex items-center justify-center rounded-lg text-white font-bold text-xl">❄</div>
+                    <span class="font-bold text-2xl tracking-tight text-[#0F4C81]">ATX <span class="text-[#38B6FF]">Climate Pro</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="switchTab('home')" class="nav-link active font-semibold transition-colors py-2" id="btn-home">Home</button>
+                    <button onclick="switchTab('services')" class="nav-link font-semibold transition-colors py-2" id="btn-services">Services</button>
+                    <button onclick="switchTab('maintenance')" class="nav-link font-semibold transition-colors py-2" id="btn-maintenance">Optimization</button>
+                    <button onclick="switchTab('about')" class="nav-link font-semibold transition-colors py-2" id="btn-about">Our Story</button>
+                    <button onclick="switchTab('contact')" class="nav-link font-semibold transition-colors py-2" id="btn-contact">Contact</button>
+                </div>
+
+                <div class="flex items-center">
+                    <a href="tel:5125550199" class="bg-[#FF5A5F] text-white px-5 py-2 rounded-full font-bold emergency-glow flex items-center space-x-2 hover:bg-red-600 transition-all">
+                        <span>☎</span> <span>(512) 555-0199</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        
+        <!-- HOME PAGE -->
+        <section id="home" class="tab-content active">
+            <div class="relative bg-white overflow-hidden">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center py-16 px-8">
+                    <div class="md:w-1/2 space-y-6">
+                        <h1 class="text-5xl md:text-6xl font-bold leading-tight text-[#0F4C81]">
+                            Mastering the Texas heat, <span class="text-[#38B6FF]">so you don't have to.</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 leading-relaxed">
+                            When your AC struggles against Austin's brutal triple-digit summers, you need an empathetic, expert technician focused on diagnosing the root cause—not just selling you a box.
+                        </p>
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                            <button onclick="switchTab('contact')" class="bg-[#0F4C81] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#1E293B] transition-all">Schedule Diagnosis</button>
+                            <button onclick="switchTab('services')" class="border-2 border-[#38B6FF] text-[#0F4C81] px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#F4F7F6] transition-all">Explore Solutions</button>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center">
+                        <div class="relative w-full max-w-md aspect-square bg-[#F4F7F6] rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
+                            <!-- Visual placeholder representing professional technician context -->
+                            <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#0F4C81] to-[#38B6FF] text-white">
+                                <div class="text-8xl mb-4">⚒</div>
+                                <h3 class="text-2xl font-bold">Problem-Solving First</h3>
+                                <p class="mt-2 opacity-90 italic">"Our goal isn't to sell you a new AC; it's to fix the one you have or engineer the one you need."</p>
+                                <div class="mt-4 bg-white/20 px-4 py-2 rounded-full text-sm">NATE Certified Professionals</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 py-20 px-8">
+                <div class="max-w-4xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#0F4C81] mb-4">Why your comfort matters more than our bottom line.</h2>
+                    <p class="text-lg text-gray-700">In Travis County, a failing AC is a home health risk. We look for ductwork leaks, thermostat calibration errors, and airflow restrictions before ever suggesting a system replacement.</p>
+                </div>
+
+                <!-- Symptom Checker -->
+                <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl hover:shadow-lg transition-shadow cursor-pointer" onclick="switchTab('services')">
+                        <div class="text-3xl mb-4">♨</div>
+                        <h4 class="font-bold text-xl mb-2">Uneven Cooling?</h4>
+                        <p class="text-sm text-gray-600">Master bedroom too warm? We diagnose static pressure and duct integrity.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl hover:shadow-lg transition-shadow cursor-pointer" onclick="switchTab('services')">
+                        <div class="text-3xl mb-4">💧</div>
+                        <h4 class="font-bold text-xl mb-2">High Humidity?</h4>
+                        <p class="text-sm text-gray-600">Home feels muggy? Your system might be short-cycling. We calculate the cure.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl hover:shadow-lg transition-shadow cursor-pointer" onclick="switchTab('services')">
+                        <div class="text-3xl mb-4">🤧</div>
+                        <h4 class="font-bold text-xl mb-2">Cedar Fever?</h4>
+                        <p class="text-sm text-gray-600">Filtering Hill Country allergens requires more than a standard filter change.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section id="services" class="tab-content py-16 px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-[#0F4C81]">Engineering High-Efficiency Comfort</h2>
+                <p class="text-xl text-gray-600 mt-4 max-w-3xl mx-auto">Your HVAC system is the lungs of your home. We provide surgical precision to restore breathing comfort.</p>
+            </div>
+
+            <div class="space-y-16">
+                <!-- AC Repair -->
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                        <div class="inline-block bg-[#38B6FF]/10 text-[#0F4C81] px-4 py-1 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">Diagnosis & Repair</div>
+                        <h3 class="text-3xl font-bold mb-4">Is your master bedroom warm while your living room freezes?</h3>
+                        <p class="text-gray-700 mb-6">Uneven cooling and weak airflow are symptoms of ductwork static pressure imbalances. We perform a complete physical diagnostic of your refrigeration loop and blower motor current draw to find the root cause.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center space-x-2">
+                                <span class="text-[#38B6FF]">✔</span> <span>Comprehensive Leak Detection</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <span class="text-[#38B6FF]">✔</span> <span>Electrical Safety Calibration</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 bg-[#0F4C81] p-12 rounded-3xl text-white">
+                        <h4 class="text-xl font-bold mb-4">Our Diagnostic Protocol:</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between border-b border-white/20 pb-2">
+                                <span>Thermal Integrity Scan</span>
+                                <span class="font-mono">Included</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/20 pb-2">
+                                <span>Refrigerant Loop Test</span>
+                                <span class="font-mono">Included</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Airflow Balance Analysis</span>
+                                <span class="font-mono">Included</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Installation -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                    <div class="md:w-1/2">
+                        <div class="inline-block bg-[#38B6FF]/10 text-[#0F4C81] px-4 py-1 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">Precision Engineering</div>
+                        <h3 class="text-3xl font-bold mb-4">Muggy air despite high electric bills?</h3>
+                        <p class="text-gray-700 mb-6">An oversized system "short-cycles," cooling air quickly but failing to remove humidity. We perform scientific ACCA Manual J® load calculations to size your system for absolute humidity removal.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center space-x-2">
+                                <span class="text-[#38B6FF]">✔</span> <span>Manual J® Load Calculations</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <span class="text-[#38B6FF]">✔</span> <span>Variable-Speed Inverter Tech</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <div class="text-2xl mb-2">⚡</div>
+                            <h5 class="font-bold">Efficiency</h5>
+                            <p class="text-xs text-gray-500">Up to 40% reduction in Austin Energy bills.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <div class="text-2xl mb-2">🔇</div>
+                            <h5 class="font-bold">Silence</h5>
+                            <p class="text-xs text-gray-500">Whisper-quiet operation for Hill Country nights.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAINTENANCE PAGE -->
+        <section id="maintenance" class="tab-content py-16 px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-[#0F4C81]">The Scheduled Performance Optimization</h2>
+                <p class="text-xl text-gray-600 mt-4">Stop reactive fixing. Start proactive savings.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">The Financial Reality of Neglect</h3>
+                    <p class="text-gray-700 mb-6">Waiting for your AC to break in July means premium emergency fees and risking a burned-out compressor. Our optimization program keeps your system at peak performance, extending life by 5+ years.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-[#38B6FF] text-white p-2 rounded-lg">✓</div>
+                            <div>
+                                <h5 class="font-bold">Priority Status</h5>
+                                <p class="text-sm text-gray-600">Skip the queue during 100°F peak weeks.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-[#38B6FF] text-white p-2 rounded-lg">✓</div>
+                            <div>
+                                <h5 class="font-bold">No Dispatch Fees</h5>
+                                <p class="text-sm text-gray-600">Diagnostic assessments are free for members.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl shadow-xl border border-gray-100">
+                    <h4 class="text-center font-bold text-[#0F4C81] mb-4">10-Year Estimated Repair Costs</h4>
+                    <div class="chart-container">
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-[#0F4C81] rounded-3xl p-10 text-white text-center shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-[#38B6FF]/20 rounded-full -mr-16 -mt-16"></div>
+                <h3 class="text-3xl font-bold mb-2">Climate Care Pass</h3>
+                <div class="text-4xl font-bold mb-6 text-[#38B6FF]">$19<span class="text-xl text-white/70">/mo</span></div>
+                <ul class="text-left space-y-3 mb-8 inline-block mx-auto">
+                    <li>▫ 2 Scientific Performance Taps</li>
+                    <li>▫ 15% Discount on all repairs</li>
+                    <li>▫ Cedar-Defense Filter Monitoring</li>
+                    <li>▫ Lifetime Thermostat Warranty</li>
+                </ul>
+                <br>
+                <button onclick="switchTab('contact')" class="bg-[#38B6FF] hover:bg-[#2fa3e6] text-white px-10 py-3 rounded-full font-bold transition-all">Join the Program</button>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="tab-content py-16 px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold text-[#0F4C81] mb-6">Rooted in Austin, Experts in Texas Heat.</h2>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        ATX Climate Pro was founded by native Austinites who grew up watching local HVAC companies drift toward aggressive sales quotas. We decided to build something different. 
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        We don't train our team to write sales pitches. We train them in heat transfer, thermodynamic physics, and air balancing. When we walk into your home, you're receiving an expert problem solver—not a salesperson.
+                    </p>
+                </div>
+                <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                    <div class="bg-[#F4F7F6] p-8 rounded-2xl text-center">
+                        <div class="text-4xl font-bold text-[#0F4C81]">18+</div>
+                        <div class="text-sm font-semibold text-gray-500 uppercase">Years Exp</div>
+                    </div>
+                    <div class="bg-[#F4F7F6] p-8 rounded-2xl text-center">
+                        <div class="text-4xl font-bold text-[#0F4C81]">100%</div>
+                        <div class="text-sm font-semibold text-gray-500 uppercase">NATE Certified</div>
+                    </div>
+                    <div class="bg-[#F4F7F6] p-8 rounded-2xl text-center col-span-2">
+                        <div class="text-xl font-bold text-[#0F4C81]">Travis & Williamson County</div>
+                        <div class="text-sm font-semibold text-gray-500 uppercase">Core Service Areas</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20">
+                <h3 class="text-2xl font-bold text-center mb-12">Meet the Problem Solvers</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">👤</div>
+                        <h5 class="font-bold">Marcus Vance</h5>
+                        <p class="text-sm text-[#0F4C81]">Master Diagnostic Specialist</p>
+                        <p class="text-xs text-gray-500 mt-2 italic">"Favorite cool-off: Barton Springs"</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">👤</div>
+                        <h5 class="font-bold">Sarah Jenkins</h5>
+                        <p class="text-sm text-[#0F4C81]">Air Quality Engineer</p>
+                        <p class="text-xs text-gray-500 mt-2 italic">"Cedar Fever Expert"</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">👤</div>
+                        <h5 class="font-bold">David Torres</h5>
+                        <p class="text-sm text-[#0F4C81]">Senior Service Tech</p>
+                        <p class="text-xs text-gray-500 mt-2 italic">"The Electrical Wizard"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="tab-content py-16 px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <div class="lg:w-1/3">
+                    <h2 class="text-4xl font-bold text-[#0F4C81] mb-6">Let's Solve Your Climate Problem</h2>
+                    <p class="text-gray-700 mb-8">Nervous about your system's performance? Tell us what's happening and we'll dispatch an expert, not a salesperson.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-2xl">📍</div>
+                            <div>
+                                <p class="font-bold">Austin HQ Office</p>
+                                <p class="text-sm text-gray-600">1201 San Jacinto Blvd, Austin, TX 78701</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-2xl">📞</div>
+                            <div>
+                                <p class="font-bold">Call or Text</p>
+                                <p class="text-sm text-gray-600">(512) 555-0199</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-2xl">✉</div>
+                            <div>
+                                <p class="font-bold">Direct Email</p>
+                                <p class="text-sm text-gray-600">support@atxclimatepro.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-2/3 bg-white p-8 md:p-12 rounded-3xl shadow-2xl border border-gray-100">
+                    <form id="dispatchForm" onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Name</label>
+                                <input type="text" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#38B6FF] outline-none" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Phone</label>
+                                <input type="tel" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#38B6FF] outline-none" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-2">System Type</label>
+                            <select class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#38B6FF] outline-none">
+                                <option>Central AC & Furnace</option>
+                                <option>Electric Heat Pump</option>
+                                <option>Ductless Mini-Split</option>
+                                <option>Not Sure / Needs ID</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Current Urgency</label>
+                            <select id="urgencySelect" onchange="updateUrgencyUI()" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#38B6FF] outline-none">
+                                <option value="routine">Routine Optimization / Regular Maintenance</option>
+                                <option value="minor">System running, but acting weird / making noise</option>
+                                <option value="urgent">SYSTEM DEAD: House is heating up (Emergency)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold mb-2">What's happening? (Symptoms)</label>
+                            <textarea rows="4" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#38B6FF] outline-none" placeholder="Describe the sounds, smells, or behavior..."></textarea>
+                        </div>
+
+                        <button id="submitBtn" type="submit" class="w-full bg-[#0F4C81] text-white py-4 rounded-lg font-bold text-lg hover:bg-[#1E293B] transition-all">Send Dispatch Request</button>
+                        
+                        <div id="emergencyNotice" class="hidden bg-red-50 p-4 rounded-lg border border-red-200 text-red-700 text-center font-bold">
+                            Emergency Mode Active: Dispatch will be notified via priority SMS immediately.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#1E293B] text-white py-12 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-8 md:mb-0">
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-[#38B6FF] flex items-center justify-center rounded text-white font-bold">❄</div>
+                    <span class="font-bold text-xl tracking-tight">ATX <span class="text-[#38B6FF]">Climate Pro</span></span>
+                </div>
+                <p class="text-sm text-gray-400">© 2024 ATX Climate Pro LLC. TACLB #5550199-E.</p>
+                <p class="text-xs text-gray-500 mt-2">Serving Austin, West Lake, and the Hill Country.</p>
+            </div>
+            <div class="flex space-x-6 text-sm text-gray-400">
+                <button onclick="switchTab('home')" class="hover:text-white">Home</button>
+                <button onclick="switchTab('services')" class="hover:text-white">Services</button>
+                <button onclick="switchTab('maintenance')" class="hover:text-white">Optimization</button>
+                <button onclick="switchTab('contact')" class="hover:text-white">Contact</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script>
+        // Tab Navigation Logic
+        function switchTab(tabId) {
+            // Update Tab Visibility
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+
+            // Update Navigation Links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Special init for maintenance tab
+            if (tabId === 'maintenance') {
+                setTimeout(initChart, 100);
+            }
+        }
+
+        // Contact Form Logic
+        function updateUrgencyUI() {
+            const urgency = document.getElementById('urgencySelect').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const notice = document.getElementById('emergencyNotice');
+
+            if (urgency === 'urgent') {
+                submitBtn.classList.remove('bg-[#0F4C81]');
+                submitBtn.classList.add('bg-[#FF5A5F]');
+                submitBtn.innerText = "🚨 Send EMERGENCY Dispatch";
+                notice.classList.remove('hidden');
+            } else {
+                submitBtn.classList.add('bg-[#0F4C81]');
+                submitBtn.classList.remove('bg-[#FF5A5F]');
+                submitBtn.innerText = "Send Dispatch Request";
+                notice.classList.add('hidden');
+            }
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert("Thank you. Our diagnostic team has received your details. If you selected 'Emergency', our dispatcher will call within 15 minutes.");
+        }
+
+        // ROI Chart Implementation
+        let roiChart;
+        function initChart() {
+            const ctx = document.getElementById('roiChart').getContext('2d');
+            
+            if (roiChart) roiChart.destroy();
+
+            roiChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Year 0', 'Year 2', 'Year 4', 'Year 6', 'Year 8', 'Year 10'],
+                    datasets: [
+                        {
+                            label: 'Reactive (Neglected)',
+                            data: [0, 800, 2100, 3500, 6800, 12000],
+                            borderColor: '#FF5A5F',
+                            backgroundColor: 'rgba(255, 90, 95, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Proactive (Maintenance)',
+                            data: [228, 684, 1140, 1596, 2052, 2508],
+                            borderColor: '#38B6FF',
+                            backgroundColor: 'rgba(56, 182, 255, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': $' + context.parsed.y;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Total Cost of Ownership ($)' }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
